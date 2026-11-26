@@ -1,0 +1,2393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Rocha’s English Class: Possessives</title>
+<style>
+  :root {
+    --bg-color: #f4f7fb;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --text-muted: #475569;
+    --border-color: #cbd5e1;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --shiny-border: #3b82f6;
+    --shiny-glow: rgba(59, 130, 246, 0.45);
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --success-border: #22c55e;
+    --error-bg: #fee2e2;
+    --error-text: #991b1b;
+    --error-border: #ef4444;
+    --chip-bg: #e0f2fe;
+    --chip-text: #0369a1;
+    --chip-border: #38bdf8;
+    --table-stripe: #f8fafc;
+    --nav-bg: #e2e8f0;
+  }
+
+  body.dark-mode {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --text-muted: #cbd5e1;
+    --border-color: #334155;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --shiny-border: #60a5fa;
+    --shiny-glow: rgba(96, 165, 250, 0.55);
+    --success-bg: #14532d;
+    --success-text: #bbf7d0;
+    --success-border: #4ade80;
+    --error-bg: #7f1d1d;
+    --error-text: #fecaca;
+    --error-border: #f87171;
+    --chip-bg: #0c4a6e;
+    --chip-text: #e0f2fe;
+    --chip-border: #38bdf8;
+    --table-stripe: #273549;
+    --nav-bg: #334155;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Verdana, Arial, Helvetica, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.65;
+    font-size: 16px;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /* Header & Controls */
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 18px 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .header-top {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-title {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-theme {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .btn-theme:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background-color: var(--nav-bg);
+    color: var(--text-color);
+  }
+  .btn-secondary:hover {
+    filter: brightness(0.92);
+  }
+
+  .btn-check {
+    background-color: #059669;
+    color: #ffffff;
+  }
+  .btn-check:hover:not(:disabled) {
+    background-color: #047857;
+  }
+  .btn-check:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #ffffff;
+    font-size: 1.05rem;
+    padding: 12px 24px;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  }
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5);
+  }
+
+  .btn-print {
+    background-color: #0284c7;
+    color: #ffffff;
+  }
+  .btn-print:hover {
+    background-color: #0369a1;
+  }
+
+  /* Progress Bar */
+  .progress-wrapper {
+    max-width: 1100px;
+    margin: 12px auto 0;
+  }
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    color: #e0f2fe;
+    font-weight: 600;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #4ade80, #facc15);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px 60px;
+  }
+
+  /* Section Pills Navigation */
+  .step-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    justify-content: center;
+  }
+  .step-pill {
+    padding: 7px 13px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .step-pill.active {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .step-pill.completed {
+    border-color: #22c55e;
+  }
+
+  /* Cards */
+  .section-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .section-card.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    margin-top: 0;
+    color: var(--primary);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+    font-size: 1.45rem;
+  }
+
+  h3 {
+    color: var(--text-color);
+    margin-top: 22px;
+    font-size: 1.18rem;
+  }
+
+  /* Shiny Blue Border Inputs */
+  .shiny-input {
+    border: 2px solid var(--shiny-border) !important;
+    box-shadow: 0 0 10px var(--shiny-glow), inset 0 0 4px rgba(59, 130, 246, 0.15) !important;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: box-shadow 0.25s, border-color 0.25s;
+  }
+  .shiny-input:focus {
+    outline: none;
+    box-shadow: 0 0 15px var(--shiny-glow), 0 0 4px var(--shiny-border) !important;
+  }
+  .shiny-input:disabled {
+    opacity: 0.85;
+    cursor: not-allowed;
+  }
+
+  /* Student Info Grid */
+  .student-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+    background-color: var(--table-stripe);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+  }
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text-color);
+  }
+  .form-group input {
+    width: 100%;
+  }
+
+  /* Media Styling */
+  .media-box {
+    width: 100%;
+    margin: 18px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background-color: #00000010;
+    text-align: center;
+  }
+  .media-box img, .media-box video {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+  }
+
+  textarea.shiny-input {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  /* Grammar Lesson Table */
+  .grammar-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.95rem;
+  }
+  .grammar-table th, .grammar-table td {
+    border: 1px solid var(--border-color);
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .grammar-table th {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+  .grammar-table tr:nth-child(even) {
+    background-color: var(--table-stripe);
+  }
+
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .example-card {
+    background-color: var(--table-stripe);
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+
+  /* Dialogue Activity 3 */
+  .dialogue-line {
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+  .dialogue-a {
+    background-color: var(--table-stripe);
+    border-left: 4px solid #2563eb;
+  }
+  .dialogue-b {
+    background-color: var(--card-bg);
+    border-left: 4px solid #10b981;
+  }
+  .dialogue-b select {
+    width: 100%;
+    margin-top: 6px;
+  }
+  option.crossed-out {
+    text-decoration: line-through;
+    color: #94a3b8;
+  }
+
+  /* Fill-in blanks Activity 4 */
+  .question-item {
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: var(--table-stripe);
+    border: 1px solid var(--border-color);
+  }
+  .inline-input {
+    width: 130px;
+    padding: 6px 10px;
+    margin: 0 6px;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* Dictation Activity 5 */
+  .audio-row {
+    margin-bottom: 18px;
+    padding: 14px;
+    border-radius: 10px;
+    background-color: var(--table-stripe);
+    border: 1px solid var(--border-color);
+  }
+  .audio-row audio {
+    width: 100%;
+    max-width: 420px;
+    margin: 8px 0;
+    display: block;
+  }
+  .audio-row input[type="text"] {
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  /* Feedback Badges */
+  .feedback-msg {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback-correct {
+    display: block;
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid var(--success-border);
+  }
+  .feedback-incorrect {
+    display: block;
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid var(--error-border);
+  }
+
+  .activity-summary-banner {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    background-color: var(--table-stripe);
+    border: 2px solid var(--primary);
+    display: none;
+  }
+
+  /* Activity 6: 24-Piece Puzzle */
+  .puzzle-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+    background-color: var(--table-stripe);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+  .timer-badge {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary);
+    background-color: var(--card-bg);
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 2px solid var(--shiny-border);
+  }
+  .puzzle-workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .puzzle-workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+  .puzzle-box-container {
+    text-align: center;
+  }
+  .puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 6 / 4;
+    margin: 0 auto;
+    border: 3px solid var(--shiny-border);
+    box-shadow: 0 0 12px var(--shiny-glow);
+    background-color: var(--table-stripe);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .puzzle-slot {
+    border: 1px dashed rgba(100, 116, 139, 0.45);
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .puzzle-tray {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    padding: 12px;
+    background-color: var(--table-stripe);
+    border: 2px solid var(--shiny-border);
+    border-radius: 10px;
+    margin-top: 16px;
+    min-height: 120px;
+  }
+  .puzzle-piece {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-image: url('Image5.jpg');
+    background-size: 600% 400%;
+    cursor: grab;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    touch-action: none;
+  }
+  .puzzle-piece.selected-piece {
+    outline: 3px solid #f59e0b;
+    transform: scale(1.06);
+    z-index: 10;
+  }
+  .puzzle-slot .puzzle-piece {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .target-preview {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 6 / 4;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Activity 7 Reading */
+  .reading-passage {
+    background-color: var(--table-stripe);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 5px solid var(--primary);
+    margin: 16px 0 24px;
+    line-height: 1.75;
+  }
+  .mc-options label {
+    display: block;
+    padding: 8px 12px;
+    margin: 6px 0;
+    border-radius: 8px;
+    border: 2px solid var(--shiny-border);
+    box-shadow: 0 0 6px var(--shiny-glow);
+    background-color: var(--card-bg);
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .mc-options label:hover {
+    background-color: var(--chip-bg);
+  }
+
+  /* Activity 8 Sentence Scramble */
+  .scramble-card {
+    background-color: var(--table-stripe);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .scramble-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn-audio {
+    background-color: #0284c7;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.88rem;
+  }
+  .btn-audio:hover {
+    background-color: #0369a1;
+  }
+  .drop-sentence-zone, .word-bank-zone {
+    min-height: 52px;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .drop-sentence-zone {
+    background-color: var(--card-bg);
+    border: 2px solid var(--shiny-border);
+    box-shadow: 0 0 10px var(--shiny-glow);
+  }
+  .word-bank-zone {
+    background-color: rgba(148, 163, 184, 0.15);
+    border: 1px dashed var(--border-color);
+  }
+  .word-chip {
+    background-color: var(--chip-bg);
+    color: var(--chip-text);
+    border: 1px solid var(--chip-border);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.15s;
+  }
+  .word-chip:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Navigation Footer inside Sections */
+  .section-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  /* Results Dashboard */
+  .results-header-card {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: #ffffff;
+    padding: 24px;
+    border-radius: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .score-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: #1e3a8a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.65rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  }
+  .score-circle span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #475569;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .chart-card {
+    background-color: var(--table-stripe);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .chart-card canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .bar-chart-container {
+    margin-top: 14px;
+    text-align: left;
+  }
+  .bar-row {
+    margin-bottom: 12px;
+  }
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .bar-bg {
+    width: 100%;
+    height: 18px;
+    background-color: var(--border-color);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.8s ease;
+  }
+
+  .recommendations-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .rec-card {
+    background-color: var(--table-stripe);
+    border-left: 5px solid #8b5cf6;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border-top: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  /* Print Styles */
+  @media print {
+    header, .step-nav, .section-footer, .btn, .puzzle-tray, .word-bank-zone {
+      display: none !important;
+    }
+    body {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .container {
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+    #section-results {
+      display: block !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .section-card:not(#section-results) {
+      display: none !important;
+    }
+    @page {
+      margin: 1cm;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1 class="header-title">Mr. Rocha’s English Class: Possessives</h1>
+    <div class="header-actions">
+      <button type="button" class="btn btn-theme" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+      <button type="button" class="btn btn-submit" onclick="submitAllResults()">📊 Submit & View Results</button>
+    </div>
+  </div>
+  <div class="progress-wrapper">
+    <div class="progress-info">
+      <span id="progressLabel">Progress: 0% Complete</span>
+      <span id="sectionIndicator">Introduction</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Quick Navigation Pills -->
+  <div class="step-nav" id="stepNav">
+    <button class="step-pill active" onclick="goToSection(0)">Intro</button>
+    <button class="step-pill" onclick="goToSection(1)">Act 1: Video</button>
+    <button class="step-pill" onclick="goToSection(2)">Act 2: Image & Guide</button>
+    <button class="step-pill" onclick="goToSection(3)">Act 3: Dialogue</button>
+    <button class="step-pill" onclick="goToSection(4)">Act 4: Practice</button>
+    <button class="step-pill" onclick="goToSection(5)">Act 5: Listening</button>
+    <button class="step-pill" onclick="goToSection(6)">Act 6: Puzzle</button>
+    <button class="step-pill" onclick="goToSection(7)">Act 7: Reading</button>
+    <button class="step-pill" onclick="goToSection(8)">Act 8: Scramble</button>
+    <button class="step-pill" onclick="submitAllResults()">Results</button>
+  </div>
+
+  <!-- SECTION 0: INTRODUCTION -->
+  <section class="section-card active" id="section-0">
+    <h2>Welcome to Mr. Rocha’s English Class: Possessives</h2>
+    <p>Please enter your full name and select today’s date from the dropdown calendar before starting the worksheet.</p>
+    
+    <div class="student-info-grid">
+      <div class="form-group">
+        <label for="studentName">Student Name:</label>
+        <input type="text" id="studentName" class="shiny-input" placeholder="Type your full name here..." oninput="updateProgress()">
+      </div>
+      <div class="form-group">
+        <label for="studentDate">Date (Select from Dropdown Calendar):</label>
+        <input type="date" id="studentDate" class="shiny-input" onchange="updateProgress()">
+      </div>
+    </div>
+
+    <!-- Image1 ONLY shown in the Introduction -->
+    <div class="media-box">
+      <img src="Image1.jpg" alt="Mr. Rocha's English Class Introduction Image" onerror="this.onerror=null; this.src='Image1.png';">
+    </div>
+
+    <p><strong>Instructions:</strong> Work through each activity at your own pace. Click <em>Check Answers</em> in each section to verify your work and receive instant feedback. You can submit and view your full results dashboard at any time!</p>
+
+    <div class="section-footer">
+      <span></span>
+      <button type="button" class="btn btn-primary" onclick="goToSection(1)">Next: Activity 1 ➔</button>
+    </div>
+  </section>
+
+  <!-- SECTION 1: ACTIVITY 1 (VIDEO) -->
+  <section class="section-card" id="section-1">
+    <h2>Activity 1: Watch and Reflect</h2>
+    <p><strong>Instructions:</strong> Watch the video carefully. Then, tell Mr. Rocha what the video is about in complete sentences.</p>
+
+    <div class="media-box">
+      <video id="video1" controls preload="metadata">
+        <source src="Video1.mp4" type="video/mp4">
+        Your browser does not support the video tag. Ensure Video1.mp4 is in the same folder.
+      </video>
+    </div>
+
+    <div class="form-group">
+      <label for="act1Response">Tell Mr. Rocha about the video:</label>
+      <textarea id="act1Response" class="shiny-input" placeholder="Write your summary and thoughts about the video here..." oninput="updateProgress()"></textarea>
+    </div>
+    <div class="feedback-msg" id="act1Feedback"></div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(0)">⬅ Previous: Introduction</button>
+      <button type="button" class="btn btn-check" id="checkBtn1" onclick="checkActivity1()">✔ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(2)">Next: Activity 2 ➔</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ACTIVITY 2 (IMAGE + GRAMMAR EXPLANATION) -->
+  <section class="section-card" id="section-2">
+    <h2>Activity 2: Picture Description & Possessives Grammar Guide</h2>
+    <p><strong>Part A Instructions:</strong> Look closely at the image below and tell Mr. Rocha what it is about. Write <strong>five sentences</strong> about the image using possessive adjectives, possessive pronouns, or possessive <em>'s</em>.</p>
+
+    <div class="media-box">
+      <img src="Image2.jpg" alt="Activity 2 Image" onerror="this.onerror=null; this.src='Image2.png';">
+    </div>
+
+    <div id="act2SentencesContainer">
+      <div class="question-item">
+        <label for="act2_s1">Sentence 1:</label>
+        <input type="text" id="act2_s1" class="shiny-input" style="width:100%; margin-top:6px;" placeholder="Write sentence 1 about the image..." oninput="updateProgress()">
+      </div>
+      <div class="question-item">
+        <label for="act2_s2">Sentence 2:</label>
+        <input type="text" id="act2_s2" class="shiny-input" style="width:100%; margin-top:6px;" placeholder="Write sentence 2 about the image..." oninput="updateProgress()">
+      </div>
+      <div class="question-item">
+        <label for="act2_s3">Sentence 3:</label>
+        <input type="text" id="act2_s3" class="shiny-input" style="width:100%; margin-top:6px;" placeholder="Write sentence 3 about the image..." oninput="updateProgress()">
+      </div>
+      <div class="question-item">
+        <label for="act2_s4">Sentence 4:</label>
+        <input type="text" id="act2_s4" class="shiny-input" style="width:100%; margin-top:6px;" placeholder="Write sentence 4 about the image..." oninput="updateProgress()">
+      </div>
+      <div class="question-item">
+        <label for="act2_s5">Sentence 5:</label>
+        <input type="text" id="act2_s5" class="shiny-input" style="width:100%; margin-top:6px;" placeholder="Write sentence 5 about the image..." oninput="updateProgress()">
+      </div>
+    </div>
+    <div class="feedback-msg" id="act2Feedback"></div>
+
+    <hr style="margin: 30px 0; border-color: var(--border-color);">
+
+    <h3>Part B: Complete Explanation of Possessive Adjectives & Possessive Pronouns</h3>
+    <p>In English, we use <strong>possessive adjectives</strong> and <strong>possessive pronouns</strong> to show ownership or relationship. Understanding the difference between them will make your speaking and writing clear and natural.</p>
+
+    <table class="grammar-table">
+      <thead>
+        <tr>
+          <th>Subject Pronoun</th>
+          <th>Possessive Adjective<br><small>(Followed by a Noun)</small></th>
+          <th>Possessive Pronoun<br><small>(Replaces the Noun — Stands Alone)</small></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>I</strong></td><td><strong>my</strong> (my book)</td><td><strong>mine</strong> (The book is mine.)</td></tr>
+        <tr><td><strong>You</strong> (singular)</td><td><strong>your</strong> (your pen)</td><td><strong>yours</strong> (The pen is yours.)</td></tr>
+        <tr><td><strong>He</strong></td><td><strong>his</strong> (his jacket)</td><td><strong>his</strong> (The jacket is his.)</td></tr>
+        <tr><td><strong>She</strong></td><td><strong>her</strong> (her backpack)</td><td><strong>hers</strong> (The backpack is hers.)</td></tr>
+        <tr><td><strong>It</strong></td><td><strong>its</strong> (its toy / its tail)</td><td><strong>its*</strong> (rarely used alone; e.g., The house has a charm of its own.)</td></tr>
+        <tr><td><strong>We</strong></td><td><strong>our</strong> (our classroom)</td><td><strong>ours</strong> (The classroom is ours.)</td></tr>
+        <tr><td><strong>You</strong> (plural)</td><td><strong>your</strong> (your projects)</td><td><strong>yours</strong> (The projects are yours.)</td></tr>
+        <tr><td><strong>They</strong></td><td><strong>their</strong> (their house)</td><td><strong>theirs</strong> (The house is theirs.)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="example-grid">
+      <div class="example-card">
+        <strong>1. Possessive Adjectives (Determiners)</strong>
+        <p>Always come <strong>before a noun</strong>. They never take an <em>-s</em> for plural nouns.</p>
+        <ul>
+          <li>That is <strong>my</strong> laptop. / Those are <strong>my</strong> laptops.</li>
+          <li>She forgot <strong>her</strong> keys on the table.</li>
+          <li>We love <strong>our</strong> English teacher, Mr. Rocha.</li>
+          <li>The dog is wagging <strong>its</strong> tail happily.</li>
+          <li>They parked <strong>their</strong> car outside the school.</li>
+        </ul>
+      </div>
+      <div class="example-card">
+        <strong>2. Possessive Pronouns</strong>
+        <p>Replace a <strong>possessive adjective + noun</strong> to avoid repetition. Never use an apostrophe (<em>'</em>) with possessive pronouns!</p>
+        <ul>
+          <li>This seat is <strong>mine</strong>. (= my seat)</li>
+          <li>Is that blue umbrella <strong>yours</strong>? (= your umbrella)</li>
+          <li>The red bicycle is <strong>his</strong>, and the green one is <strong>hers</strong>.</li>
+          <li>Their classroom is upstairs, while <strong>ours</strong> is on the first floor.</li>
+          <li>We brought our snacks, and they brought <strong>theirs</strong>.</li>
+        </ul>
+      </div>
+      <div class="example-card">
+        <strong>3. Common Mistakes to Avoid</strong>
+        <ul>
+          <li>❌ <em>It’s</em> = It is / It has. ✅ <em>Its</em> = Possessive (The cat drank <strong>its</strong> milk).</li>
+          <li>❌ <em>You’re</em> = You are. ✅ <em>Your</em> / <em>Yours</em> = Possessive.</li>
+          <li>❌ <em>They’re</em> = They are. ✅ <em>Their</em> / <em>Theirs</em> = Possessive.</li>
+          <li>❌ Never write <em>her’s, our’s, your’s, their’s</em>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(1)">⬅ Previous: Activity 1</button>
+      <button type="button" class="btn btn-check" id="checkBtn2" onclick="checkActivity2()">✔ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(3)">Next: Activity 3 ➔</button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ACTIVITY 3 (16-LINE B1 DIALOGUE) -->
+  <section class="section-card" id="section-3">
+    <h2>Activity 3: B1 Conversation — Talking About Mr. Rocha’s Lesson</h2>
+    <p><strong>Instructions:</strong> Read Person A’s lines in this 16-line B1 conversation about possessive adjectives and possessive pronouns. Select Person B’s matching response from each dropdown menu. Once you choose a response, it will be crossed out in the other dropdowns.</p>
+
+    <div class="media-box">
+      <img src="Image4.jpg" alt="Activity 3 Conversation Image" onerror="this.onerror=null; this.src='Image4.png';">
+    </div>
+
+    <div id="dialogueContainer"></div>
+    <div class="activity-summary-banner" id="act3Summary"></div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(2)">⬅ Previous: Activity 2</button>
+      <button type="button" class="btn btn-check" id="checkBtn3" onclick="checkActivity3()">✔ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(4)">Next: Activity 4 ➔</button>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ACTIVITY 4 (12 ADJECTIVES + 12 PRONOUNS) -->
+  <section class="section-card" id="section-4">
+    <h2>Activity 4: Grammar Practice — Possessive Adjectives & Pronouns</h2>
+    
+    <h3>Part A: Possessive Adjectives (12 Sentences)</h3>
+    <p>Complete each sentence with the correct <strong>possessive adjective</strong> (<em>my, your, his, her, its, our, their</em>).</p>
+    <div id="act4AdjContainer"></div>
+
+    <h3 style="margin-top: 30px;">Part B: Possessive Pronouns (12 Sentences)</h3>
+    <p>Complete each sentence with the correct <strong>possessive pronoun</strong> (<em>mine, yours, his, hers, ours, theirs</em>).</p>
+    <div id="act4PronContainer"></div>
+
+    <div class="activity-summary-banner" id="act4Summary"></div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(3)">⬅ Previous: Activity 3</button>
+      <button type="button" class="btn btn-check" id="checkBtn4" onclick="checkActivity4()">✔ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(5)">Next: Activity 5 ➔</button>
+    </div>
+  </section>
+
+  <!-- SECTION 5: ACTIVITY 5 (LISTEN AND WRITE) -->
+  <section class="section-card" id="section-5">
+    <h2>Activity 5: Listen and Write</h2>
+    <p><strong>Instructions:</strong> Play each audio clip (Audio1 to Audio8) and type the exact two sentences you hear. Pay attention to capitalization and periods.</p>
+
+    <div id="act5Container"></div>
+    <div class="activity-summary-banner" id="act5Summary"></div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(4)">⬅ Previous: Activity 4</button>
+      <button type="button" class="btn btn-check" id="checkBtn5" onclick="checkActivity5()">✔ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(6)">Next: Activity 6 ➔</button>
+    </div>
+  </section>
+
+  <!-- SECTION 6: ACTIVITY 6 (24-SQUARE JIGSAW PUZZLE) -->
+  <section class="section-card" id="section-6">
+    <h2>Activity 6: 24-Square Image Puzzle Challenge</h2>
+    <p><strong>Instructions:</strong> Drag and drop (or tap a piece and tap a square) to reconstruct <strong>Image5</strong> on the puzzle board using the target reference image on the right.</p>
+
+    <div class="puzzle-controls">
+      <div class="timer-badge">⏱ Time: <span id="puzzleTimer">00:00</span></div>
+      <div class="timer-badge">🧩 Placed: <span id="puzzlePlacedCount">0</span> / 24</div>
+      <button type="button" class="btn btn-secondary" onclick="resetPuzzle()">🔄 Do Again</button>
+    </div>
+
+    <div class="puzzle-workspace">
+      <div class="puzzle-box-container">
+        <strong>Your Puzzle Board (Drop Pieces Here)</strong>
+        <div class="puzzle-grid" id="puzzleBoard"></div>
+      </div>
+      <div class="puzzle-box-container">
+        <strong>Target Image (Image5)</strong>
+        <img src="Image5.jpg" id="targetPuzzleImg" class="target-preview" alt="Target Image 5" onerror="handlePuzzleImgFallback(this)">
+      </div>
+    </div>
+
+    <div style="margin-top: 16px;">
+      <strong>Shuffled Puzzle Pieces (24 Squares):</strong>
+      <div class="puzzle-tray" id="puzzleTray"></div>
+    </div>
+
+    <div class="activity-summary-banner" id="act6Summary"></div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(5)">⬅ Previous: Activity 5</button>
+      <button type="button" class="btn btn-check" id="checkBtn6" onclick="checkActivity6()">✔ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(7)">Next: Activity 7 ➔</button>
+    </div>
+  </section>
+
+  <!-- SECTION 7: ACTIVITY 7 (READING & LISTENING) -->
+  <section class="section-card" id="section-7">
+    <h2>Activity 7: Listen and Read — Matias and His Brother's Room</h2>
+    <p><strong>Instructions:</strong> Listen to <strong>Audio9</strong> while reading the story below, then select the correct answer for each of the 6 questions.</p>
+
+    <div class="audio-row">
+      <strong>🎧 Audio9: Matias and His Brother's Room</strong>
+      <audio controls preload="metadata">
+        <source src="Audio9.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <div class="reading-passage">
+      <h3 style="margin-top:0;">Matias and His Brother's Room</h3>
+      <p>My name is Matias, and I share a room with my brother, Jose Pablo. We spend a lot of time there doing homework, reading, and playing games. Our room has many things, and it is important to know which items belong to each of us.</p>
+      <p>Near my bed is my desk. The desk's top is covered with books, pencils, and a small lamp. The blue chair next to the desk is mine. My favorite book is a science book. It is my book, and it is also mine. On the wall above the desk, there is a calendar with my soccer team's schedule.</p>
+      <p>Jose Pablo's desk is across from mine. His desk is white, and his notebook is always on top of it. The notebook's pages are full of drawings because he loves art. Many of the colored pencils in the room are his, although he lets me use them sometimes.</p>
+      <p>Between our beds is a bookshelf. The bookshelf's shelves hold many books. The adventure books are my books, and they are mine. The comic books are his books, and they are his. We also keep board games there. Those games are our games, and they are ours.</p>
+      <p>At the foot of my bed is a red robot. The robot's arms can move, and it is my toy. It is mine. Next to Jose Pablo's bed is a toy truck. The truck's wheels are large, and it is his toy. It is his.</p>
+      <p>We also have family photos on the wall. The photos are our photos, and they are ours. The room's size is not very large, but we like it. We respect each other's belongings and keep everything organized. Because of that, I usually know if an item is mine, his, or ours.</p>
+    </div>
+
+    <div id="act7Container"></div>
+    <div class="activity-summary-banner" id="act7Summary"></div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(6)">⬅ Previous: Activity 6</button>
+      <button type="button" class="btn btn-check" id="checkBtn7" onclick="checkActivity7()">✔ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(8)">Next: Activity 8 ➔</button>
+    </div>
+  </section>
+
+  <!-- SECTION 8: ACTIVITY 8 (A2 SENTENCE SCRAMBLE) -->
+  <section class="section-card" id="section-8">
+    <h2>Activity 8: Sentence Builder (A2 Level)</h2>
+    <p><strong>Instructions:</strong> Drag and drop (or click) the shuffled words into the shiny blue sentence box to form 10 grammatically correct A2 sentences using possessive adjectives, possessive pronouns, and possessive <em>'s</em>. Click <strong>🔊 Listen</strong> to hear each complete sentence read aloud.</p>
+
+    <div id="act8Container"></div>
+    <div class="activity-summary-banner" id="act8Summary"></div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(7)">⬅ Previous: Activity 7</button>
+      <button type="button" class="btn btn-check" id="checkBtn8" onclick="checkActivity8()">✔ Check Answers</button>
+      <button type="button" class="btn btn-submit" onclick="submitAllResults()">📊 Submit & View Results</button>
+    </div>
+  </section>
+
+  <!-- SECTION 9: RESULTS DASHBOARD -->
+  <section class="section-card" id="section-results">
+    <div class="results-header-card">
+      <div>
+        <h2 style="color:#ffffff; border:none; margin-bottom:6px; padding:0;">Mr. Rocha’s English Class — Worksheet Results</h2>
+        <p style="margin:4px 0;"><strong>Student:</strong> <span id="resStudentName">Not Entered</span></p>
+        <p style="margin:4px 0;"><strong>Date:</strong> <span id="resStudentDate">Not Selected</span></p>
+        <p style="margin:8px 0 0; font-size:1.05rem;" id="resOverallFeedback"></p>
+      </div>
+      <div class="score-circle">
+        <div id="resOverallPct">0%</div>
+        <span>Overall Score</span>
+      </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+      <h3 style="margin:0;">Performance Breakdown & Visual Analytics</h3>
+      <button type="button" class="btn btn-print" onclick="printResults()">🖨 Print Results</button>
+    </div>
+
+    <!-- Activity Score Table -->
+    <table class="grammar-table" id="resultsTable">
+      <thead>
+        <tr>
+          <th>Activity</th>
+          <th>Topic</th>
+          <th>Status</th>
+          <th>Score</th>
+          <th>Percentage</th>
+        </tr>
+      </thead>
+      <tbody id="resultsTableBody"></tbody>
+    </table>
+
+    <!-- Colorful Charts & Bar Graphs -->
+    <div class="charts-grid">
+      <div class="chart-card">
+        <h4 style="margin-top:0;">Activity Mastery Bar Graph</h4>
+        <div class="bar-chart-container" id="colorfulBarGraph"></div>
+      </div>
+      <div class="chart-card">
+        <h4 style="margin-top:0;">Overall Score Donut Chart</h4>
+        <canvas id="donutChartCanvas" width="280" height="280"></canvas>
+      </div>
+      <div class="chart-card">
+        <h4 style="margin-top:0;">Skill Category Radar / Comparison Chart</h4>
+        <canvas id="categoryChartCanvas" width="320" height="280"></canvas>
+      </div>
+    </div>
+
+    <h3>8 Personalized Recommendations for Your English Growth</h3>
+    <div class="recommendations-list" id="recommendationsContainer"></div>
+
+    <div class="section-footer">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(0)">⬅ Back to Worksheet</button>
+      <button type="button" class="btn btn-print" onclick="printResults()">🖨 Print Results</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ==================== STATE & DATA ==================== */
+const sectionNames = [
+  "Introduction",
+  "Activity 1: Video Reflection",
+  "Activity 2: Image & Grammar",
+  "Activity 3: B1 Dialogue",
+  "Activity 4: Possessives Practice",
+  "Activity 5: Listen & Write",
+  "Activity 6: 24-Square Puzzle",
+  "Activity 7: Reading & Listening",
+  "Activity 8: Sentence Builder",
+  "Final Results & Analytics"
+];
+
+let currentSection = 0;
+const lockedActivities = { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false };
+const activityScores = {
+  1: { earned: 0, max: 1, checked: false },
+  2: { earned: 0, max: 5, checked: false },
+  3: { earned: 0, max: 8, checked: false },
+  4: { earned: 0, max: 24, checked: false },
+  5: { earned: 0, max: 8, checked: false },
+  6: { earned: 0, max: 24, checked: false },
+  7: { earned: 0, max: 6, checked: false },
+  8: { earned: 0, max: 10, checked: false }
+};
+
+/* Activity 3: 16-line B1 Dialogue (8 A lines, 8 B lines) */
+const dialoguePairs = [
+  {
+    a: "1. Hey Sofia! Did you understand Mr. Rocha’s grammar lesson about possessives today?",
+    b: "2. Yes, mostly! I finally understood why we don't put a noun after a possessive pronoun."
+  },
+  {
+    a: "3. Exactly! That used to confuse me too. By the way, is that blue notebook on the desk yours?",
+    b: "4. No, mine is in my backpack. I think that blue one belongs to Carlos, so it must be his."
+  },
+  {
+    a: "5. Oh, good catch! Let’s leave it here for him. Did you finish writing your example sentences for homework?",
+    b: "6. I finished half of them, but I’m not sure if 'hers' ever needs an apostrophe."
+  },
+  {
+    a: "7. Mr. Rocha specifically warned us about that! Possessive pronouns never take apostrophes, unlike contractions.",
+    b: "8. Right, he wrote 'its' and 'it's' on the board to show us the difference between possession and 'it is'."
+  },
+  {
+    a: "9. That example helped me a lot. What about our group presentation for Friday’s class?",
+    b: "10. Sarah and Leo already prepared their slides, so now we just need to finish ours."
+  },
+  {
+    a: "11. Great! Should we meet in the library after lunch to combine our work with theirs?",
+    b: "12. That sounds like a solid plan. My schedule is completely free after one o'clock."
+  },
+  {
+    a: "13. Awesome. I’ll bring my laptop so we can edit the final presentation together.",
+    b: "14. Perfect, and I'll bring my grammar notes in case we need to double-check any rules."
+  },
+  {
+    a: "15. Thanks, Sofia! With your notes and my laptop, our project will definitely get an A.",
+    b: "16. I hope so! Mr. Rocha will be proud of how well we use possessive adjectives and pronouns."
+  }
+];
+let shuffledBOptions = [];
+
+/* Activity 4: 12 Possessive Adjectives & 12 Possessive Pronouns */
+const act4AdjData = [
+  { q: "1. I always wash ______ hands before dinner.", ans: ["my"] },
+  { q: "2. Maria is wearing ______ favorite red dress today.", ans: ["her"] },
+  { q: "3. We are studying for ______ English exam with Mr. Rocha.", ans: ["our"] },
+  { q: "4. The cat is sleeping peacefully in ______ warm basket.", ans: ["its"] },
+  { q: "5. David forgot ______ umbrella on the school bus.", ans: ["his"] },
+  { q: "6. Students, please open ______ notebooks to page twenty.", ans: ["your"] },
+  { q: "7. My grandparents love gardening in ______ backyard every morning.", ans: ["their"] },
+  { q: "8. I can't find ______ keys anywhere in the living room.", ans: ["my"] },
+  { q: "9. Mr. Rocha always grades ______ students' essays carefully.", ans: ["his"] },
+  { q: "10. Look at that bird! ______ feathers are bright blue and yellow.", ans: ["its"] },
+  { q: "11. Elena and I are proud of ______ teamwork on this project.", ans: ["our"] },
+  { q: "12. You should always double-check ______ answers before submitting.", ans: ["your"] }
+];
+
+const act4PronData = [
+  { q: "1. This bicycle belongs to me. It is ______.", ans: ["mine"] },
+  { q: "2. That backpack belongs to Sarah. It is ______.", ans: ["hers"] },
+  { q: "3. We bought this house last year, so it is ______.", ans: ["ours"] },
+  { q: "4. You left your phone on the table. Is this ______?", ans: ["yours"] },
+  { q: "5. The neighbors own that big dog. The dog is ______.", ans: ["theirs"] },
+  { q: "6. Mark wears a green jacket. I think this jacket is ______.", ans: ["his"] },
+  { q: "7. My sister has a laptop, and I have one too. The silver one is ______.", ans: ["mine"] },
+  { q: "8. Their classroom is next to the gym, while ______ is upstairs.", ans: ["ours"] },
+  { q: "9. I forgot my pen, so Anna lent me ______.", ans: ["hers"] },
+  { q: "10. Those shoes belong to Tom and Jerry. They are ______.", ans: ["theirs"] },
+  { q: "11. Everyone brought a lunchbox, and this blue one is ______ (belonging to you).", ans: ["yours"] },
+  { q: "12. He didn't take your seat; he sat in ______.", ans: ["his"] }
+];
+
+/* Activity 5: Listen & Write Answer Key */
+const act5Answers = [
+  "This is her backpack. That backpack is hers.",
+  "This is my pencil. That pencil is mine.",
+  "This is their house. That house is theirs.",
+  "This is your jacket. That jacket is yours.",
+  "This is our classroom. That classroom is ours.",
+  "This is his bicycle. That bicycle is his.",
+  "This is its toy. That toy is its.",
+  "This is your computer. That computer is yours."
+];
+
+/* Activity 7: Reading Comprehension */
+const act7Questions = [
+  {
+    q: "1. What evidence shows that Jose Pablo enjoys art?",
+    options: [
+      "A. He has a soccer schedule.",
+      "B. His notebook's pages are full of drawings.",
+      "C. He owns a robot.",
+      "D. He reads adventure books."
+    ],
+    correct: 1
+  },
+  {
+    q: "2. Which item belongs only to Matias?",
+    options: [
+      "A. The family photos.",
+      "B. The board games.",
+      "C. The comic books.",
+      "D. The red robot."
+    ],
+    correct: 3
+  },
+  {
+    q: "3. What do the board games and family photos have in common?",
+    options: [
+      "A. They belong to both brothers.",
+      "B. They are on Matias's desk.",
+      "C. They belong only to Jose Pablo.",
+      "D. They are books."
+    ],
+    correct: 0
+  },
+  {
+    q: "4. How can the reader tell that the brothers respect each other's belongings?",
+    options: [
+      "A. They share one desk.",
+      "B. They keep everything organized.",
+      "C. They have separate rooms.",
+      "D. They only play outside."
+    ],
+    correct: 1
+  },
+  {
+    q: "5. Which statement is true based on the text?",
+    options: [
+      "A. Jose Pablo's colored pencils belong to Matias.",
+      "B. The adventure books belong to Jose Pablo.",
+      "C. Matias can sometimes use Jose Pablo's colored pencils.",
+      "D. The toy truck belongs to both brothers."
+    ],
+    correct: 2
+  },
+  {
+    q: "6. Why does Matias usually know who owns an item?",
+    options: [
+      "A. The items have labels.",
+      "B. Their parents tell them.",
+      "C. They keep everything in boxes.",
+      "D. They keep their belongings organized."
+    ],
+    correct: 3
+  }
+];
+
+/* Activity 8: 10 A2 Sentence Scramble */
+const act8Sentences = [
+  "This is my new English book.",
+  "That blue backpack on the chair is hers.",
+  "Mr. Rocha's classroom is very clean and bright.",
+  "Our school has a big library.",
+  "The red bicycle outside is his.",
+  "Maria's brother plays soccer every Saturday.",
+  "Are those colored pencils on the desk yours?",
+  "Their house is near the city park.",
+  "The small puppy is playing with its ball.",
+  "These board games on the shelf are ours."
+];
+
+/* ==================== INITIALIZATION ==================== */
+window.addEventListener("DOMContentLoaded", () => {
+  initDialogue();
+  initActivity4();
+  initActivity5();
+  initPuzzle();
+  initActivity7();
+  initActivity8();
+  updateProgress();
+});
+
+/* Theme Toggle */
+function toggleTheme() {
+  document.body.classList.toggle("dark-mode");
+  const btn = document.getElementById("themeToggleBtn");
+  if (document.body.classList.contains("dark-mode")) {
+    btn.textContent = "☀️ Light Mode";
+  } else {
+    btn.textContent = "🌙 Dark Mode";
+  }
+}
+
+/* Navigation & Scroll to Top */
+function goToSection(index) {
+  currentSection = index;
+  document.querySelectorAll(".section-card").forEach((sec, idx) => {
+    sec.classList.toggle("active", idx === index);
+  });
+  document.querySelectorAll(".step-pill").forEach((pill, idx) => {
+    pill.classList.toggle("active", idx === index);
+  });
+  document.getElementById("sectionIndicator").textContent = sectionNames[index] || "";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* Progress Bar Calculation */
+function updateProgress() {
+  let completedTasks = 0;
+  const totalTasks = 10; // Name + Date + 8 Activities
+
+  if (document.getElementById("studentName").value.trim().length > 0) completedTasks++;
+  if (document.getElementById("studentDate").value.trim().length > 0) completedTasks++;
+
+  if (document.getElementById("act1Response").value.trim().length > 5 || lockedActivities[1]) completedTasks++;
+
+  let act2Filled = 0;
+  for (let i = 1; i <= 5; i++) {
+    if (document.getElementById(`act2_s${i}`).value.trim().length > 2) act2Filled++;
+  }
+  if (act2Filled >= 3 || lockedActivities[2]) completedTasks++;
+
+  let act3Filled = 0;
+  for (let i = 0; i < 8; i++) {
+    const sel = document.getElementById(`diag_sel_${i}`);
+    if (sel && sel.value !== "") act3Filled++;
+  }
+  if (act3Filled >= 4 || lockedActivities[3]) completedTasks++;
+
+  let act4Filled = 0;
+  for (let i = 0; i < 12; i++) {
+    if (document.getElementById(`adj_${i}`).value.trim() !== "") act4Filled++;
+    if (document.getElementById(`pron_${i}`).value.trim() !== "") act4Filled++;
+  }
+  if (act4Filled >= 12 || lockedActivities[4]) completedTasks++;
+
+  let act5Filled = 0;
+  for (let i = 0; i < 8; i++) {
+    if (document.getElementById(`audio_in_${i}`).value.trim() !== "") act5Filled++;
+  }
+  if (act5Filled >= 4 || lockedActivities[5]) completedTasks++;
+
+  const placedCount = parseInt(document.getElementById("puzzlePlacedCount").textContent || "0", 10);
+  if (placedCount >= 12 || lockedActivities[6]) completedTasks++;
+
+  let act7Filled = 0;
+  for (let i = 0; i < 6; i++) {
+    if (document.querySelector(`input[name="q7_${i}"]:checked`)) act7Filled++;
+  }
+  if (act7Filled >= 3 || lockedActivities[7]) completedTasks++;
+
+  let act8Filled = 0;
+  for (let i = 0; i < 10; i++) {
+    const dropZone = document.getElementById(`drop_zone_${i}`);
+    if (dropZone && dropZone.children.length > 0) act8Filled++;
+  }
+  if (act8Filled >= 5 || lockedActivities[8]) completedTasks++;
+
+  const pct = Math.round((completedTasks / totalTasks) * 100);
+  document.getElementById("progressFill").style.width = pct + "%";
+  document.getElementById("progressLabel").textContent = `Progress: ${pct}% Complete`;
+}
+
+function markPillCompleted(actNum) {
+  const pills = document.querySelectorAll(".step-pill");
+  if (pills[actNum]) pills[actNum].classList.add("completed");
+}
+
+/* ==================== ACTIVITY 1 ==================== */
+function checkActivity1() {
+  if (lockedActivities[1]) return;
+  const val = document.getElementById("act1Response").value.trim();
+  const fb = document.getElementById("act1Feedback");
+  lockedActivities[1] = true;
+  document.getElementById("act1Response").disabled = true;
+  document.getElementById("checkBtn1").disabled = true;
+  activityScores[1].checked = true;
+
+  if (val.length >= 15) {
+    activityScores[1].earned = 1;
+    fb.className = "feedback-msg feedback-correct";
+    fb.textContent = "✔ Great job! Your video summary has been recorded for Mr. Rocha.";
+  } else {
+    activityScores[1].earned = 0;
+    fb.className = "feedback-msg feedback-incorrect";
+    fb.textContent = "✖ Your response was too short or empty. Remember to write full sentences explaining the video.";
+  }
+  markPillCompleted(1);
+  updateProgress();
+}
+
+/* ==================== ACTIVITY 2 ==================== */
+function checkActivity2() {
+  if (lockedActivities[2]) return;
+  lockedActivities[2] = true;
+  document.getElementById("checkBtn2").disabled = true;
+  activityScores[2].checked = true;
+
+  const possessiveKeywords = /(my|your|his|her|its|our|their|mine|yours|hers|ours|theirs|'s|’s)/i;
+  let score = 0;
+
+  for (let i = 1; i <= 5; i++) {
+    const inp = document.getElementById(`act2_s${i}`);
+    inp.disabled = true;
+    const text = inp.value.trim();
+    if (text.length >= 8 && possessiveKeywords.test(text)) {
+      score++;
+      inp.style.borderColor = "#22c55e";
+    } else if (text.length >= 8) {
+      score += 0.5;
+      inp.style.borderColor = "#f59e0b";
+    } else {
+      inp.style.borderColor = "#ef4444";
+    }
+  }
+
+  activityScores[2].earned = Math.round(score);
+  const fb = document.getElementById("act2Feedback");
+  fb.className = score >= 4 ? "feedback-msg feedback-correct" : "feedback-msg feedback-incorrect";
+  fb.textContent = `You scored ${activityScores[2].earned} / 5! Sentences with complete thoughts and possessive words (my, his, her, their, mine, 's, etc.) earn full credit.`;
+  markPillCompleted(2);
+  updateProgress();
+}
+
+/* ==================== ACTIVITY 3: B1 DIALOGUE ==================== */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function initDialogue() {
+  const container = document.getElementById("dialogueContainer");
+  shuffledBOptions = shuffleArray(dialoguePairs.map((pair, idx) => ({ id: idx, text: pair.b })));
+
+  dialoguePairs.forEach((pair, idx) => {
+    const div = document.createElement("div");
+    div.className = "dialogue-line";
+    div.innerHTML = `
+      <div class="dialogue-a" style="padding:10px; border-radius:8px; margin-bottom:8px;">
+        <strong>Person A:</strong> ${pair.a}
+      </div>
+      <div class="dialogue-b" style="padding:10px; border-radius:8px;">
+        <label for="diag_sel_${idx}"><strong>Person B:</strong></label>
+        <select id="diag_sel_${idx}" class="shiny-input" onchange="handleDialogueChange()">
+          <option value="">-- Select Person B's response --</option>
+          ${shuffledBOptions.map(opt => `<option value="${opt.id}">${opt.text}</option>`).join("")}
+        </select>
+        <div class="feedback-msg" id="diag_fb_${idx}"></div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function handleDialogueChange() {
+  const selectedValues = new Set();
+  for (let i = 0; i < 8; i++) {
+    const val = document.getElementById(`diag_sel_${i}`).value;
+    if (val !== "") selectedValues.add(val);
+  }
+
+  for (let i = 0; i < 8; i++) {
+    const sel = document.getElementById(`diag_sel_${i}`);
+    const currentVal = sel.value;
+    Array.from(sel.options).forEach(opt => {
+      if (opt.value === "") return;
+      const cleanText = opt.textContent.replace(/^✖\s*/, "");
+      if (selectedValues.has(opt.value) && opt.value !== currentVal) {
+        opt.classList.add("crossed-out");
+        opt.textContent = "✖ " + cleanText;
+      } else {
+        opt.classList.remove("crossed-out");
+        opt.textContent = cleanText;
+      }
+    });
+  }
+  updateProgress();
+}
+
+function checkActivity3() {
+  if (lockedActivities[3]) return;
+  lockedActivities[3] = true;
+  document.getElementById("checkBtn3").disabled = true;
+  activityScores[3].checked = true;
+
+  let correct = 0;
+  for (let i = 0; i < 8; i++) {
+    const sel = document.getElementById(`diag_sel_${i}`);
+    const fb = document.getElementById(`diag_fb_${i}`);
+    sel.disabled = true;
+    if (sel.value !== "" && parseInt(sel.value, 10) === i) {
+      correct++;
+      fb.className = "feedback-msg feedback-correct";
+      fb.textContent = "✔ Correct match!";
+    } else {
+      fb.className = "feedback-msg feedback-incorrect";
+      fb.textContent = `✖ Incorrect. Correct response: "${dialoguePairs[i].b}"`;
+    }
+  }
+
+  activityScores[3].earned = correct;
+  const summary = document.getElementById("act3Summary");
+  summary.style.display = "block";
+  summary.textContent = `Activity 3 Score: ${correct} / 8 (${Math.round((correct/8)*100)}%)`;
+  markPillCompleted(3);
+  updateProgress();
+}
+
+/* ==================== ACTIVITY 4: ADJECTIVES & PRONOUNS ==================== */
+function initActivity4() {
+  const adjContainer = document.getElementById("act4AdjContainer");
+  act4AdjData.forEach((item, idx) => {
+    const parts = item.q.split("______");
+    const div = document.createElement("div");
+    div.className = "question-item";
+    div.innerHTML = `
+      <span>${parts[0]}</span>
+      <input type="text" id="adj_${idx}" class="shiny-input inline-input" oninput="updateProgress()">
+      <span>${parts[1]}</span>
+      <div class="feedback-msg" id="adj_fb_${idx}"></div>
+    `;
+    adjContainer.appendChild(div);
+  });
+
+  const pronContainer = document.getElementById("act4PronContainer");
+  act4PronData.forEach((item, idx) => {
+    const parts = item.q.split("______");
+    const div = document.createElement("div");
+    div.className = "question-item";
+    div.innerHTML = `
+      <span>${parts[0]}</span>
+      <input type="text" id="pron_${idx}" class="shiny-input inline-input" oninput="updateProgress()">
+      <span>${parts[1]}</span>
+      <div class="feedback-msg" id="pron_fb_${idx}"></div>
+    `;
+    pronContainer.appendChild(div);
+  });
+}
+
+function checkActivity4() {
+  if (lockedActivities[4]) return;
+  lockedActivities[4] = true;
+  document.getElementById("checkBtn4").disabled = true;
+  activityScores[4].checked = true;
+
+  let correct = 0;
+  act4AdjData.forEach((item, idx) => {
+    const inp = document.getElementById(`adj_${idx}`);
+    const fb = document.getElementById(`adj_fb_${idx}`);
+    inp.disabled = true;
+    const userVal = inp.value.trim().toLowerCase();
+    if (item.ans.includes(userVal)) {
+      correct++;
+      fb.className = "feedback-msg feedback-correct";
+      fb.textContent = "✔ Correct!";
+    } else {
+      fb.className = "feedback-msg feedback-incorrect";
+      fb.textContent = `✖ Incorrect. Correct answer: ${item.ans[0]}`;
+    }
+  });
+
+  act4PronData.forEach((item, idx) => {
+    const inp = document.getElementById(`pron_${idx}`);
+    const fb = document.getElementById(`pron_fb_${idx}`);
+    inp.disabled = true;
+    const userVal = inp.value.trim().toLowerCase();
+    if (item.ans.includes(userVal)) {
+      correct++;
+      fb.className = "feedback-msg feedback-correct";
+      fb.textContent = "✔ Correct!";
+    } else {
+      fb.className = "feedback-msg feedback-incorrect";
+      fb.textContent = `✖ Incorrect. Correct answer: ${item.ans[0]}`;
+    }
+  });
+
+  activityScores[4].earned = correct;
+  const summary = document.getElementById("act4Summary");
+  summary.style.display = "block";
+  summary.textContent = `Activity 4 Score: ${correct} / 24 (${Math.round((correct/24)*100)}%)`;
+  markPillCompleted(4);
+  updateProgress();
+}
+
+/* ==================== ACTIVITY 5: LISTEN & WRITE ==================== */
+function initActivity5() {
+  const container = document.getElementById("act5Container");
+  for (let i = 0; i < 8; i++) {
+    const num = i + 1;
+    const div = document.createElement("div");
+    div.className = "audio-row";
+    div.innerHTML = `
+      <label for="audio_in_${i}"><strong>Audio ${num}:</strong></label>
+      <audio controls preload="metadata">
+        <source src="Audio${num}.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <input type="text" id="audio_in_${i}" class="shiny-input" placeholder="${num}. Type what you hear here..." oninput="updateProgress()">
+      <div class="feedback-msg" id="audio_fb_${i}"></div>
+    `;
+    container.appendChild(div);
+  }
+}
+
+function normalizeSentence(str) {
+  return str.toLowerCase().replace(/[.,!?]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function checkActivity5() {
+  if (lockedActivities[5]) return;
+  lockedActivities[5] = true;
+  document.getElementById("checkBtn5").disabled = true;
+  activityScores[5].checked = true;
+
+  let correct = 0;
+  act5Answers.forEach((ans, idx) => {
+    const inp = document.getElementById(`audio_in_${idx}`);
+    const fb = document.getElementById(`audio_fb_${idx}`);
+    inp.disabled = true;
+    if (normalizeSentence(inp.value) === normalizeSentence(ans)) {
+      correct++;
+      fb.className = "feedback-msg feedback-correct";
+      fb.textContent = `✔ Correct! "${ans}"`;
+    } else {
+      fb.className = "feedback-msg feedback-incorrect";
+      fb.textContent = `✖ Incorrect. Answer Key: "${ans}"`;
+    }
+  });
+
+  activityScores[5].earned = correct;
+  const summary = document.getElementById("act5Summary");
+  summary.style.display = "block";
+  summary.textContent = `Activity 5 Score: ${correct} / 8 (${Math.round((correct/8)*100)}%)`;
+  markPillCompleted(5);
+  updateProgress();
+}
+
+/* ==================== ACTIVITY 6: 24-SQUARE PUZZLE ==================== */
+let puzzleTimerInterval = null;
+let puzzleSeconds = 0;
+let selectedPieceEl = null;
+let puzzleImgSrc = "Image5.jpg";
+
+function handlePuzzleImgFallback(img) {
+  img.onerror = null;
+  img.src = "Image5.png";
+  puzzleImgSrc = "Image5.png";
+  document.querySelectorAll(".puzzle-piece").forEach(p => {
+    p.style.backgroundImage = `url('${puzzleImgSrc}')`;
+  });
+}
+
+function startPuzzleTimer() {
+  if (puzzleTimerInterval) clearInterval(puzzleTimerInterval);
+  puzzleSeconds = 0;
+  document.getElementById("puzzleTimer").textContent = "00:00";
+  puzzleTimerInterval = setInterval(() => {
+    if (lockedActivities[6]) return;
+    puzzleSeconds++;
+    const mins = String(Math.floor(puzzleSeconds / 60)).padStart(2, "0");
+    const secs = String(puzzleSeconds % 60).padStart(2, "0");
+    document.getElementById("puzzleTimer").textContent = `${mins}:${secs}`;
+  }, 1000);
+}
+
+function initPuzzle() {
+  const board = document.getElementById("puzzleBoard");
+  const tray = document.getElementById("puzzleTray");
+  board.innerHTML = "";
+  tray.innerHTML = "";
+  selectedPieceEl = null;
+
+  // Create 24 slots (6 cols x 4 rows)
+  for (let i = 0; i < 24; i++) {
+    const slot = document.createElement("div");
+    slot.className = "puzzle-slot";
+    slot.dataset.slotIndex = i;
+    slot.addEventListener("dragover", e => e.preventDefault());
+    slot.addEventListener("drop", handlePuzzleDrop);
+    slot.addEventListener("click", () => handleSlotTap(slot));
+    board.appendChild(slot);
+  }
+
+  tray.addEventListener("dragover", e => e.preventDefault());
+  tray.addEventListener("drop", e => {
+    e.preventDefault();
+    if (lockedActivities[6]) return;
+    const pieceId = e.dataTransfer.getData("text/plain");
+    const piece = document.getElementById(pieceId);
+    if (piece) {
+      tray.appendChild(piece);
+      updatePuzzleCount();
+    }
+  });
+
+  const indices = shuffleArray([...Array(24).keys()]);
+  indices.forEach(idx => {
+    const col = idx % 6;
+    const row = Math.floor(idx / 6);
+    const piece = document.createElement("div");
+    piece.className = "puzzle-piece";
+    piece.id = `puzzle_piece_${idx}`;
+    piece.draggable = true;
+    piece.dataset.pieceIndex = idx;
+    piece.style.backgroundImage = `url('${puzzleImgSrc}')`;
+    piece.style.backgroundPosition = `${(col / 5) * 100}% ${(row / 3) * 100}%`;
+
+    piece.addEventListener("dragstart", e => {
+      if (lockedActivities[6]) { e.preventDefault(); return; }
+      e.dataTransfer.setData("text/plain", piece.id);
+    });
+
+    piece.addEventListener("click", e => {
+      e.stopPropagation();
+      if (lockedActivities[6]) return;
+      if (selectedPieceEl === piece) {
+        piece.classList.remove("selected-piece");
+        selectedPieceEl = null;
+      } else {
+        if (selectedPieceEl) selectedPieceEl.classList.remove("selected-piece");
+        selectedPieceEl = piece;
+        piece.classList.add("selected-piece");
+      }
+    });
+
+    tray.appendChild(piece);
+  });
+
+  updatePuzzleCount();
+  startPuzzleTimer();
+}
+
+function handlePuzzleDrop(e) {
+  e.preventDefault();
+  if (lockedActivities[6]) return;
+  const pieceId = e.dataTransfer.getData("text/plain");
+  const piece = document.getElementById(pieceId);
+  const slot = e.currentTarget;
+  if (!piece) return;
+
+  if (slot.children.length > 0) {
+    const existing = slot.children[0];
+    document.getElementById("puzzleTray").appendChild(existing);
+  }
+  slot.appendChild(piece);
+  updatePuzzleCount();
+}
+
+function handleSlotTap(slot) {
+  if (lockedActivities[6] || !selectedPieceEl) return;
+  if (slot.children.length > 0) {
+    document.getElementById("puzzleTray").appendChild(slot.children[0]);
+  }
+  slot.appendChild(selectedPieceEl);
+  selectedPieceEl.classList.remove("selected-piece");
+  selectedPieceEl = null;
+  updatePuzzleCount();
+}
+
+function updatePuzzleCount() {
+  const slots = document.querySelectorAll("#puzzleBoard .puzzle-slot");
+  let placed = 0;
+  slots.forEach(s => { if (s.children.length > 0) placed++; });
+  document.getElementById("puzzlePlacedCount").textContent = placed;
+  updateProgress();
+}
+
+function resetPuzzle() {
+  if (lockedActivities[6]) {
+    alert("You already checked your answers for Activity 6, so changes are locked.");
+    return;
+  }
+  initPuzzle();
+}
+
+function checkActivity6() {
+  if (lockedActivities[6]) return;
+  lockedActivities[6] = true;
+  clearInterval(puzzleTimerInterval);
+  document.getElementById("checkBtn6").disabled = true;
+  activityScores[6].checked = true;
+
+  const slots = document.querySelectorAll("#puzzleBoard .puzzle-slot");
+  let correct = 0;
+  slots.forEach(slot => {
+    const slotIdx = parseInt(slot.dataset.slotIndex, 10);
+    if (slot.children.length > 0) {
+      const piece = slot.children[0];
+      piece.draggable = false;
+      const pieceIdx = parseInt(piece.dataset.pieceIndex, 10);
+      if (slotIdx === pieceIdx) {
+        correct++;
+        slot.style.outline = "2px solid #22c55e";
+      } else {
+        slot.style.outline = "2px solid #ef4444";
+      }
+    } else {
+      slot.style.outline = "2px solid #ef4444";
+    }
+  });
+
+  document.querySelectorAll("#puzzleTray .puzzle-piece").forEach(p => p.draggable = false);
+  activityScores[6].earned = correct;
+
+  const summary = document.getElementById("act6Summary");
+  summary.style.display = "block";
+  summary.textContent = `Activity 6 Puzzle Score: ${correct} / 24 pieces in correct position! Time: ${document.getElementById("puzzleTimer").textContent}`;
+  markPillCompleted(6);
+  updateProgress();
+}
+
+/* ==================== ACTIVITY 7: READING MCQs ==================== */
+function initActivity7() {
+  const container = document.getElementById("act7Container");
+  act7Questions.forEach((item, qIdx) => {
+    const div = document.createElement("div");
+    div.className = "question-item";
+    div.innerHTML = `
+      <strong>${item.q}</strong>
+      <div class="mc-options">
+        ${item.options.map((opt, oIdx) => `
+          <label>
+            <input type="radio" name="q7_${qIdx}" value="${oIdx}" onchange="updateProgress()"> ${opt}
+          </label>
+        `).join("")}
+      </div>
+      <div class="feedback-msg" id="q7_fb_${qIdx}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function checkActivity7() {
+  if (lockedActivities[7]) return;
+  lockedActivities[7] = true;
+  document.getElementById("checkBtn7").disabled = true;
+  activityScores[7].checked = true;
+
+  let correct = 0;
+  act7Questions.forEach((item, qIdx) => {
+    const radios = document.querySelectorAll(`input[name="q7_${qIdx}"]`);
+    let chosen = -1;
+    radios.forEach(r => {
+      if (r.checked) chosen = parseInt(r.value, 10);
+      r.disabled = true;
+    });
+    const fb = document.getElementById(`q7_fb_${qIdx}`);
+    if (chosen === item.correct) {
+      correct++;
+      fb.className = "feedback-msg feedback-correct";
+      fb.textContent = `✔ Correct! (${item.options[item.correct]})`;
+    } else {
+      fb.className = "feedback-msg feedback-incorrect";
+      fb.textContent = `✖ Incorrect. Correct answer: ${item.options[item.correct]}`;
+    }
+  });
+
+  activityScores[7].earned = correct;
+  const summary = document.getElementById("act7Summary");
+  summary.style.display = "block";
+  summary.textContent = `Activity 7 Reading Score: ${correct} / 6 (${Math.round((correct/6)*100)}%)`;
+  markPillCompleted(7);
+  updateProgress();
+}
+
+/* ==================== ACTIVITY 8: SENTENCE SCRAMBLE & TTS ==================== */
+function speakSentence(text) {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.92;
+    window.speechSynthesis.speak(utterance);
+  } else {
+    alert("Text-to-speech audio is not supported in this browser.");
+  }
+}
+
+function initActivity8() {
+  const container = document.getElementById("act8Container");
+  act8Sentences.forEach((sentence, sIdx) => {
+    const words = sentence.split(" ");
+    const shuffled = shuffleArray(words);
+    const card = document.createElement("div");
+    card.className = "scramble-card";
+    card.innerHTML = `
+      <div class="scramble-header">
+        <strong>Sentence ${sIdx + 1}:</strong>
+        <button type="button" class="btn btn-audio" onclick="speakSentence('${sentence.replace(/'/g, "\'")}')">🔊 Listen to Sentence ${sIdx + 1}</button>
+      </div>
+      <div class="drop-sentence-zone" id="drop_zone_${sIdx}" data-sidx="${sIdx}"></div>
+      <div class="word-bank-zone" id="bank_zone_${sIdx}" data-sidx="${sIdx}"></div>
+      <div class="feedback-msg" id="act8_fb_${sIdx}"></div>
+    `;
+    container.appendChild(card);
+
+    const dropZone = document.getElementById(`drop_zone_${sIdx}`);
+    const bankZone = document.getElementById(`bank_zone_${sIdx}`);
+
+    [dropZone, bankZone].forEach(zone => {
+      zone.addEventListener("dragover", e => e.preventDefault());
+      zone.addEventListener("drop", e => {
+        e.preventDefault();
+        if (lockedActivities[8]) return;
+        const chipId = e.dataTransfer.getData("text/plain");
+        const chip = document.getElementById(chipId);
+        if (chip && chip.dataset.sidx === String(sIdx)) {
+          zone.appendChild(chip);
+          updateProgress();
+        }
+      });
+    });
+
+    shuffled.forEach((word, wIdx) => {
+      const chip = document.createElement("span");
+      chip.className = "word-chip";
+      chip.id = `chip_${sIdx}_${wIdx}`;
+      chip.textContent = word;
+      chip.draggable = true;
+      chip.dataset.sidx = sIdx;
+
+      chip.addEventListener("dragstart", e => {
+        if (lockedActivities[8]) { e.preventDefault(); return; }
+        e.dataTransfer.setData("text/plain", chip.id);
+      });
+
+      chip.addEventListener("click", () => {
+        if (lockedActivities[8]) return;
+        if (chip.parentElement === bankZone) {
+          dropZone.appendChild(chip);
+        } else {
+          bankZone.appendChild(chip);
+        }
+        updateProgress();
+      });
+
+      bankZone.appendChild(chip);
+    });
+  });
+}
+
+function checkActivity8() {
+  if (lockedActivities[8]) return;
+  lockedActivities[8] = true;
+  document.getElementById("checkBtn8").disabled = true;
+  activityScores[8].checked = true;
+
+  let correct = 0;
+  act8Sentences.forEach((sentence, sIdx) => {
+    const dropZone = document.getElementById(`drop_zone_${sIdx}`);
+    const fb = document.getElementById(`act8_fb_${sIdx}`);
+    const userWords = Array.from(dropZone.children).map(c => c.textContent).join(" ");
+
+    document.querySelectorAll(`#drop_zone_${sIdx} .word-chip, #bank_zone_${sIdx} .word-chip`).forEach(c => {
+      c.draggable = false;
+    });
+
+    if (userWords === sentence) {
+      correct++;
+      fb.className = "feedback-msg feedback-correct";
+      fb.textContent = `✔ Correct! "${sentence}"`;
+    } else {
+      fb.className = "feedback-msg feedback-incorrect";
+      fb.textContent = `✖ Incorrect. Correct sentence: "${sentence}"`;
+    }
+  });
+
+  activityScores[8].earned = correct;
+  const summary = document.getElementById("act8Summary");
+  summary.style.display = "block";
+  summary.textContent = `Activity 8 Sentence Builder Score: ${correct} / 10 (${Math.round((correct/10)*100)}%)`;
+  markPillCompleted(8);
+  updateProgress();
+}
+
+/* ==================== SUBMIT & RESULTS ANALYTICS ==================== */
+function evaluateUncheckedActivities() {
+  // Calculate scores silently for any unchecked activities without locking or forcing completion
+  const results = [];
+  const meta = [
+    { id: 1, name: "Activity 1", topic: "Video Comprehension & Writing", max: 1 },
+    { id: 2, name: "Activity 2", topic: "Image Description (5 Sentences)", max: 5 },
+    { id: 3, name: "Activity 3", topic: "B1 Possessives Dialogue", max: 8 },
+    { id: 4, name: "Activity 4", topic: "Possessive Adjectives & Pronouns", max: 24 },
+    { id: 5, name: "Activity 5", topic: "Audio Dictation (8 Clips)", max: 8 },
+    { id: 6, name: "Activity 6", topic: "24-Square Image Puzzle", max: 24 },
+    { id: 7, name: "Activity 7", topic: "Reading Comprehension", max: 6 },
+    { id: 8, name: "Activity 8", topic: "A2 Sentence Builder", max: 10 }
+  ];
+
+  meta.forEach(m => {
+    let earned = 0;
+    let attempted = false;
+
+    if (activityScores[m.id].checked) {
+      earned = activityScores[m.id].earned;
+      attempted = true;
+    } else {
+      if (m.id === 1) {
+        const v = document.getElementById("act1Response").value.trim();
+        if (v.length > 0) attempted = true;
+        if (v.length >= 15) earned = 1;
+      } else if (m.id === 2) {
+        const kw = /(my|your|his|her|its|our|their|mine|yours|hers|ours|theirs|'s|’s)/i;
+        let s = 0;
+        for (let i = 1; i <= 5; i++) {
+          const t = document.getElementById(`act2_s${i}`).value.trim();
+          if (t.length > 0) attempted = true;
+          if (t.length >= 8 && kw.test(t)) s++;
+          else if (t.length >= 8) s += 0.5;
+        }
+        earned = Math.round(s);
+      } else if (m.id === 3) {
+        for (let i = 0; i < 8; i++) {
+          const v = document.getElementById(`diag_sel_${i}`).value;
+          if (v !== "") {
+            attempted = true;
+            if (parseInt(v, 10) === i) earned++;
+          }
+        }
+      } else if (m.id === 4) {
+        act4AdjData.forEach((item, idx) => {
+          const v = document.getElementById(`adj_${idx}`).value.trim().toLowerCase();
+          if (v !== "") { attempted = true; if (item.ans.includes(v)) earned++; }
+        });
+        act4PronData.forEach((item, idx) => {
+          const v = document.getElementById(`pron_${idx}`).value.trim().toLowerCase();
+          if (v !== "") { attempted = true; if (item.ans.includes(v)) earned++; }
+        });
+      } else if (m.id === 5) {
+        act5Answers.forEach((ans, idx) => {
+          const v = document.getElementById(`audio_in_${idx}`).value;
+          if (v.trim() !== "") {
+            attempted = true;
+            if (normalizeSentence(v) === normalizeSentence(ans)) earned++;
+          }
+        });
+      } else if (m.id === 6) {
+        document.querySelectorAll("#puzzleBoard .puzzle-slot").forEach(slot => {
+          const sIdx = parseInt(slot.dataset.slotIndex, 10);
+          if (slot.children.length > 0) {
+            attempted = true;
+            if (parseInt(slot.children[0].dataset.pieceIndex, 10) === sIdx) earned++;
+          }
+        });
+      } else if (m.id === 7) {
+        act7Questions.forEach((item, qIdx) => {
+          const checked = document.querySelector(`input[name="q7_${qIdx}"]:checked`);
+          if (checked) {
+            attempted = true;
+            if (parseInt(checked.value, 10) === item.correct) earned++;
+          }
+        });
+      } else if (m.id === 8) {
+        act8Sentences.forEach((sentence, sIdx) => {
+          const words = Array.from(document.getElementById(`drop_zone_${sIdx}`).children).map(c => c.textContent).join(" ");
+          if (words.length > 0) {
+            attempted = true;
+            if (words === sentence) earned++;
+          }
+        });
+      }
+    }
+
+    const pct = Math.round((earned / m.max) * 100);
+    results.push({ ...m, earned, pct, attempted, checked: activityScores[m.id].checked });
+  });
+
+  return results;
+}
+
+function submitAllResults() {
+  const name = document.getElementById("studentName").value.trim() || "Student (Name not entered)";
+  const dateVal = document.getElementById("studentDate").value || "Date not selected";
+
+  document.getElementById("resStudentName").textContent = name;
+  document.getElementById("resStudentDate").textContent = dateVal;
+
+  const results = evaluateUncheckedActivities();
+  const totalEarned = results.reduce((acc, r) => acc + r.earned, 0);
+  const totalMax = results.reduce((acc, r) => acc + r.max, 0);
+  const overallPct = Math.round((totalEarned / totalMax) * 100);
+
+  document.getElementById("resOverallPct").textContent = `${overallPct}%`;
+
+  let feedbackText = "";
+  if (overallPct >= 90) {
+    feedbackText = "🌟 Outstanding Mastery! You demonstrated exceptional command of possessive adjectives, possessive pronouns, and possessive 's across reading, listening, and writing.";
+  } else if (overallPct >= 75) {
+    feedbackText = "👏 Strong Performance! You have a solid grasp of English possessives. Review the targeted recommendations below to polish any remaining details.";
+  } else if (overallPct >= 50) {
+    feedbackText = "👍 Good Effort! You are building confidence with possessives, though several sections need review or completion. Check the recommendations below.";
+  } else {
+    feedbackText = "📘 Keep Practicing! Some activities were incomplete or need grammar review. Use Mr. Rocha's grammar guide and the 8 steps below to improve.";
+  }
+  document.getElementById("resOverallFeedback").textContent = feedbackText;
+
+  // Populate Results Table
+  const tbody = document.getElementById("resultsTableBody");
+  tbody.innerHTML = results.map(r => `
+    <tr>
+      <td><strong>${r.name}</strong></td>
+      <td>${r.topic}</td>
+      <td>${r.checked ? "✔ Checked" : (r.attempted ? "⏳ In Progress" : "⚪ Not Attempted")}</td>
+      <td><strong>${r.earned} / ${r.max}</strong></td>
+      <td><strong>${r.pct}%</strong></td>
+    </tr>
+  `).join("");
+
+  renderColorfulBarGraph(results);
+  renderDonutChart(overallPct);
+  renderCategoryChart(results);
+  renderRecommendations(results, name, dateVal);
+
+  goToSection(9);
+}
+
+function renderColorfulBarGraph(results) {
+  const colors = [
+    "linear-gradient(90deg, #ec4899, #f43f5e)",
+    "linear-gradient(90deg, #f97316, #facc15)",
+    "linear-gradient(90deg, #10b981, #34d399)",
+    "linear-gradient(90deg, #06b6d4, #3b82f6)",
+    "linear-gradient(90deg, #6366f1, #8b5cf6)",
+    "linear-gradient(90deg, #d946ef, #ec4899)",
+    "linear-gradient(90deg, #14b8a6, #22c55e)",
+    "linear-gradient(90deg, #2563eb, #7c3aed)"
+  ];
+
+  const container = document.getElementById("colorfulBarGraph");
+  container.innerHTML = results.map((r, idx) => `
+    <div class="bar-row">
+      <div class="bar-label">
+        <span>${r.name}: ${r.topic}</span>
+        <span>${r.pct}%</span>
+      </div>
+      <div class="bar-bg">
+        <div class="bar-fill" style="width: ${r.pct}%; background: ${colors[idx % colors.length]};"></div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderDonutChart(overallPct) {
+  const canvas = document.getElementById("donutChartCanvas");
+  const ctx = canvas.getContext("2d");
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+  const radius = 95;
+  const lineWidth = 28;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Background track
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.lineWidth = lineWidth;
+  ctx.stroke();
+
+  // Gradient score arc
+  const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  grad.addColorStop(0, "#10b981");
+  grad.addColorStop(0.5, "#3b82f6");
+  grad.addColorStop(1, "#8b5cf6");
+
+  const startAngle = -Math.PI / 2;
+  const endAngle = startAngle + (Math.PI * 2 * (overallPct / 100));
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, startAngle, endAngle);
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = lineWidth;
+  ctx.lineCap = "round";
+  ctx.stroke();
+
+  // Center text
+  ctx.fillStyle = document.body.classList.contains("dark-mode") ? "#f1f5f9" : "#1e293b";
+  ctx.font = "bold 32px Segoe UI, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(`${overallPct}%`, cx, cy - 8);
+
+  ctx.font = "600 14px Segoe UI, sans-serif";
+  ctx.fillStyle = "#64748b";
+  ctx.fillText("Total Mastery", cx, cy + 20);
+}
+
+function renderCategoryChart(results) {
+  const canvas = document.getElementById("categoryChartCanvas");
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const categories = [
+    { label: "Writing (Act 1-2)", pct: Math.round(((results[0].pct + results[1].pct) / 2)), color: "#f43f5e" },
+    { label: "Grammar (Act 3-4)", pct: Math.round(((results[2].pct + results[3].pct) / 2)), color: "#3b82f6" },
+    { label: "Listening (Act 5)", pct: results[4].pct, color: "#10b981" },
+    { label: "Visual (Act 6)", pct: results[5].pct, color: "#f59e0b" },
+    { label: "Reading & Syntax (7-8)", pct: Math.round(((results[6].pct + results[7].pct) / 2)), color: "#8b5cf6" }
+  ];
+
+  const barWidth = 38;
+  const gap = 20;
+  const startX = 24;
+  const maxBarHeight = 175;
+  const baseY = 225;
+
+  categories.forEach((cat, i) => {
+    const x = startX + i * (barWidth + gap);
+    const h = (cat.pct / 100) * maxBarHeight;
+    const y = baseY - h;
+
+    ctx.fillStyle = cat.color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, barWidth, h, [8, 8, 0, 0]);
+    ctx.fill();
+
+    ctx.fillStyle = document.body.classList.contains("dark-mode") ? "#f1f5f9" : "#1e293b";
+    ctx.font = "bold 12px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`${cat.pct}%`, x + barWidth / 2, y - 8);
+
+    ctx.save();
+    ctx.translate(x + barWidth / 2, baseY + 12);
+    ctx.rotate(-0.35);
+    ctx.font = "600 11px Segoe UI, sans-serif";
+    ctx.fillText(cat.label, 0, 10);
+    ctx.restore();
+  });
+}
+
+function renderRecommendations(results, name, dateVal) {
+  const recs = [];
+
+  // 1. Based on Activity 1 (Video)
+  if (results[0].pct < 100) {
+    recs.push("<strong>1. Video Comprehension (Activity 1):</strong> Re-watch Video1 and write at least 2–3 complete sentences summarizing how possessives are used in real-life examples.");
+  } else {
+    recs.push("<strong>1. Video Reflection Mastery (Activity 1):</strong> Excellent job summarizing Video1! Challenge yourself to record a 30-second voice note describing items in your room using possessives.");
+  }
+
+  // 2. Based on Activity 2 (Image Description)
+  if (results[1].pct < 80) {
+    recs.push("<strong>2. Descriptive Writing with Possessives (Activity 2):</strong> Practice writing 5 full sentences about Image2 where every sentence pairs a possessive adjective with a noun (e.g., <em>her bag, their books</em>).");
+  } else {
+    recs.push("<strong>2. Descriptive Writing Expansion (Activity 2):</strong> Your 5 sentences about Image2 were well structured! Next, rewrite those sentences using possessive pronouns (<em>hers, theirs</em>) to avoid repeating nouns.");
+  }
+
+  // 3. Based on Activity 3 (B1 Dialogue)
+  if (results[2].pct < 75) {
+    recs.push("<strong>3. Conversational Context Clues (Activity 3):</strong> In B1 dialogues, match pronouns to the speaker's gender and number (e.g., <em>Carlos → his</em>, <em>Sarah and Leo → theirs</em>).");
+  } else {
+    recs.push("<strong>3. B1 Dialogue Fluency (Activity 3):</strong> Great work matching Person B's responses! Read the 16-line conversation aloud with a classmate to build natural speaking rhythm.");
+  }
+
+  // 4. Based on Activity 4 (24 Grammar Questions)
+  if (results[3].pct < 80) {
+    recs.push("<strong>4. Adjective vs. Pronoun Rule (Activity 4):</strong> Remember the golden rule: if a noun follows immediately, use a possessive adjective (<em>my, our, their</em>); if the noun is omitted, use a possessive pronoun (<em>mine, ours, theirs</em>).");
+  } else {
+    recs.push("<strong>4. Grammar Accuracy (Activity 4):</strong> You scored high on the 24 grammar items! Keep avoiding apostrophes in possessive pronouns (never write <em>her's</em> or <em>your's</em>).");
+  }
+
+  // 5. Based on Activity 5 (Audio Dictation)
+  if (results[4].pct < 75) {
+    recs.push("<strong>5. Active Listening & Spelling (Activity 5):</strong> Replay Audio1–Audio8 and listen closely for final <em>-s</em> sounds that distinguish <em>her/hers</em>, <em>your/yours</em>, <em>our/ours</em>, and <em>their/theirs</em>.");
+  } else {
+    recs.push("<strong>5. Listening Precision (Activity 5):</strong> Strong dictation accuracy! Your ear reliably distinguishes singular and plural possessive endings in spoken English.");
+  }
+
+  // 6. Based on Activity 6 (24-Square Puzzle)
+  if (results[5].pct < 100) {
+    recs.push("<strong>6. Visual-Spatial Observation (Activity 6):</strong> Complete all 24 squares of the Image5 puzzle by matching edge colors and background lines against the target preview.");
+  } else {
+    recs.push("<strong>6. Visual-Spatial Focus (Activity 6):</strong> You solved all 24 squares of Image5! Try clicking 'Do Again' later to beat your best completion time.");
+  }
+
+  // 7. Based on Activity 7 (Reading Comprehension)
+  if (results[6].pct < 80) {
+    recs.push("<strong>7. Reading for Ownership Details (Activity 7):</strong> Re-read <em>Matias and His Brother's Room</em> while underlining every <em>'s</em> (e.g., <em>Jose Pablo's desk</em>) and possessive pronoun (<em>mine, his, ours</em>).");
+  } else {
+    recs.push("<strong>7. Reading Comprehension (Activity 7):</strong> Excellent reading comprehension! You accurately tracked who owned each item in Matias and Jose Pablo's shared bedroom.");
+  }
+
+  // 8. Based on Activity 8 & Student Info
+  if (results[7].pct < 80 || name.includes("not entered") || dateVal.includes("not selected")) {
+    recs.push("<strong>8. Sentence Word Order & Worksheet Setup (Activity 8):</strong> Practice placing possessive adjectives directly before nouns in Activity 8, and ensure your full name and calendar date are filled in before printing.");
+  } else {
+    recs.push("<strong>8. A2 Syntax & Presentation (Activity 8):</strong> Fantastic work building all 10 sentences and completing your worksheet header! Print your results to share with Mr. Rocha.");
+  }
+
+  const container = document.getElementById("recommendationsContainer");
+  container.innerHTML = recs.map(r => `<div class="rec-card">${r}</div>`).join("");
+}
+
+function printResults() {
+  window.scrollTo(0, 0);
+  setTimeout(() => {
+    window.print();
+  }, 150);
+}
+</script>
+</body>
+</html>
